@@ -1,0 +1,66 @@
+<header class="page-header">
+  <h1 class="page-title">Pedidos</h1>
+  <p class="page-subtitle">Clique em entregar para abrir a rota do estabelecimento ate o cliente.</p>
+</header>
+
+@if (isLoading()) {
+  <section class="feedback-state">
+    <mat-card class="feedback-card" appearance="outlined">
+      <mat-card-content>
+        <mat-spinner diameter="36" />
+        <span>Carregando pedidos...</span>
+      </mat-card-content>
+    </mat-card>
+  </section>
+} @else if (errorMessage()) {
+  <section class="feedback-state">
+    <mat-card class="feedback-card" appearance="outlined">
+      <mat-card-content>{{ errorMessage() }}</mat-card-content>
+    </mat-card>
+  </section>
+} @else {
+  <section class="orders-grid">
+    @for (order of orders(); track trackByOrderId($index, order)) {
+      <mat-card class="order-card" appearance="outlined">
+        <mat-card-header>
+          <mat-card-title>Pedido #{{ order.id }}</mat-card-title>
+          <mat-card-subtitle>{{ order.descricao }}</mat-card-subtitle>
+        </mat-card-header>
+
+        <mat-card-content>
+          <mat-chip-set>
+            <mat-chip>{{ statusLabel(order.status) }}</mat-chip>
+          </mat-chip-set>
+
+          <div class="route-block">
+            <div class="route-point">
+              <span class="route-point__label">Ponto A</span>
+              <span class="route-point__title">{{ order.estabelecimento.nome }}</span>
+              <span class="route-point__address">{{ order.estabelecimento.endereco }}</span>
+            </div>
+
+            <div class="route-point">
+              <span class="route-point__label">Ponto B</span>
+              <span class="route-point__title">{{ order.cliente.nome }}</span>
+              <span class="route-point__address">{{ order.cliente.endereco }}</span>
+            </div>
+          </div>
+
+          <div class="card-actions">
+            <button
+              mat-flat-button
+              color="primary"
+              type="button"
+              (click)="startDelivery(order.id)"
+              [disabled]="deliveringOrderId() === order.id"
+            >
+              {{ deliveringOrderId() === order.id ? 'Abrindo rota...' : 'Entregar' }}
+            </button>
+
+            <a mat-button [routerLink]="['/pedidos', order.id]">Ver detalhes</a>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    }
+  </section>
+}

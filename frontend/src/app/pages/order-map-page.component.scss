@@ -1,0 +1,113 @@
+:host {
+  display: block;
+}
+
+.back-link {
+  display: inline-flex;
+  margin-bottom: 16px;
+}
+
+.feedback-state {
+  display: flex;
+  justify-content: center;
+  padding: 48px 0;
+}
+
+.feedback-card {
+  width: min(100%, 460px);
+  text-align: center;
+}
+
+.feedback-card mat-card-content {
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+}
+
+.layout {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: 340px minmax(0, 1fr);
+}
+
+.info-content {
+  display: grid;
+  gap: 16px;
+}
+
+.status-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.point-card {
+  display: grid;
+  gap: 6px;
+}
+
+.point-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: rgba(0, 0, 0, 0.56);
+}
+
+.point-address,
+.summary-text {
+  color: rgba(0, 0, 0, 0.7);
+}
+
+.map-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.map-host {
+  width: 100%;
+  height: 520px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #eceff1;
+}
+
+.route-summary {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.route-summary__item {
+  display: grid;
+  gap: 4px;
+}
+
+.route-summary__label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: rgba(0, 0, 0, 0.56);
+}
+
+.route-summary__value {
+  font-weight: 600;
+}
+
+.map-note {
+  margin: 0;
+  color: rgba(0, 0, 0, 0.6);
+  font-size: 0.875rem;
+}
+
+@media (max-width: 960px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .map-host {
+    height: 420px;
+  }
+}
