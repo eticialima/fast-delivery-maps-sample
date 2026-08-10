@@ -1,19 +1,28 @@
 :host {
   display: block;
+  padding: 0;
 }
 
 .page-header {
-  margin-bottom: 24px;
+  margin-bottom: 32px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
 }
 
 .page-title {
-  margin: 0 0 4px;
-  font: 500 2rem/2.25rem var(--mat-sys-title-large-font, Roboto, sans-serif);
+  margin: 0 0 8px;
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #1a1a1a;
+  letter-spacing: -0.02em;
 }
 
 .page-subtitle {
   margin: 0;
-  color: rgba(0, 0, 0, 0.64);
+  color: #666;
+  font-size: 0.95rem;
+  line-height: 1.5;
 }
 
 .feedback-state {
@@ -35,16 +44,38 @@
 
 .orders-grid {
   display: grid;
-  gap: 20px;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
 }
 
 .order-card {
   height: 100%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  border: 1px solid rgba(0, 0, 0, 0.06) !important;
+  transition: box-shadow 0.2s ease;
+}
+
+.order-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
 .order-card mat-card-header {
-  margin-bottom: 12px;
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.order-card mat-card-header mat-card-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+.order-card mat-card-header mat-card-subtitle {
+  font-size: 0.9rem;
+  color: #666;
+  font-weight: 400;
 }
 
 .order-card mat-card-content {
@@ -63,19 +94,24 @@
 }
 
 .route-point__label {
-  font-size: 0.75rem;
-  font-weight: 600;
+  font-size: 0.7rem;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: rgba(0, 0, 0, 0.56);
+  letter-spacing: 0.05em;
+  color: #888;
+  margin-bottom: 2px;
 }
 
 .route-point__title {
   font-weight: 600;
+  color: #1a1a1a;
+  font-size: 0.95rem;
 }
 
 .route-point__address {
-  color: rgba(0, 0, 0, 0.7);
+  color: #666;
+  font-size: 0.85rem;
+  line-height: 1.4;
 }
 
 .card-actions {
@@ -83,11 +119,35 @@
   justify-content: space-between;
   align-items: center;
   gap: 12px;
+  margin-top: 4px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.card-actions button {
+  font-weight: 600;
+  text-transform: none;
+  padding: 8px 16px;
+}
+
+.card-actions a {
+  color: #0066cc;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.card-actions a:hover {
+  text-decoration: underline;
 }
 
 @media (max-width: 640px) {
   .card-actions {
     flex-direction: column;
     align-items: stretch;
+  }
+
+  .card-actions button,
+  .card-actions a {
+    width: 100%;
   }
 }

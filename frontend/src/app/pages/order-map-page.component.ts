@@ -97,11 +97,11 @@ export class OrderMapPageComponent implements OnDestroy {
   protected statusLabel(status: Order['status']) {
     switch (status) {
       case 'em_entrega':
-        return 'Em entrega';
+        return 'In Delivery';
       case 'entregue':
-        return 'Entregue';
+        return 'Delivered';
       default:
-        return 'Pendente';
+        return 'Pending';
     }
   }
 

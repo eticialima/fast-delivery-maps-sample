@@ -37,14 +37,14 @@ def seed_data() -> None:
     with Session(engine) as session:
         pedido_existente = session.exec(select(Pedido)).first()
         establishment_data = {
-            "nome": "Estabelecimento X",
-            "endereco": "Rua Amadeu Amaral 140, São Carlos - SP",
+            "nome": "Establishment A",
+            "endereco": "123 Main Street, São Carlos - SP",
             "lat": -22.0305625,
             "lng": -47.8873885,
         }
         client_data = {
-            "nome": "Cliente Y",
-            "endereco": "R. Alberto Lanzoni, 656 - Parque Santa Felicia Jardim, São Carlos - SP, 13562-390",
+            "nome": "Customer B",
+            "endereco": "456 Oak Avenue, São Carlos - SP, 13562-390",
             "lat": -22.002966,
             "lng": -47.9143747,
         }
@@ -79,7 +79,7 @@ def seed_data() -> None:
         session.refresh(cliente)
 
         pedido = Pedido(
-            descricao="Pedido X - Pizza Calabresa + Refrigerante",
+            descricao="Calabrese Pizza + Soft Drink",
             status=PedidoStatus.PENDENTE,
             estabelecimento_id=estabelecimento.id,
             cliente_id=cliente.id,

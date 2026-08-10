@@ -1,4 +1,5 @@
 import { CommonModule } from '@angular/common';
+import { HttpErrorResponse } from '@angular/common/http';
 import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatButtonModule } from '@angular/material/button';
@@ -44,9 +45,9 @@ export class OrderListPageComponent {
   protected statusLabel(status: Order['status']) {
     switch (status) {
       case 'em_entrega':
-        return 'Em entrega';
+        return 'In Delivery';
       case 'entregue':
-        return 'Entregue';
+        return 'Delivered';
       default:
         return 'Pendente';
     }

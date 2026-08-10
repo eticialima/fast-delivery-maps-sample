@@ -1,30 +1,33 @@
 # Fast Delivery Sample
 
-Projeto simples com `Angular + FastAPI` para listar pedidos e abrir a rota do ponto A
-(estabelecimento) ate o ponto B (cliente) com `OpenStreetMap + Leaflet`.
+A simple project with `Angular + FastAPI` to list orders and display routes between Point A (establishment) and Point B (customer) using `OpenStreetMap + Leaflet`.
 
-## Estrutura
+![Preview](doc/preview.png)
 
-- `frontend/`: app Angular
-- `backend/`: API FastAPI com SQLite
+## Project Structure
 
-## Como rodar o backend
+- `frontend/`: Angular application
+- `backend/`: FastAPI backend with SQLite 
 
-Instale as dependencias:
+## Running the Backend
+
+Install dependencies:
 
 ```bash
 python3 -m pip install --break-system-packages -r backend/requirements.txt
 ```
 
-Suba a API:
+Start the API:
 
 ```bash
-python3 -m uvicorn backend.app.main:app --reload --port 8000
+python3 -m uvicorn app.main:app --reload --port 8000
 ```
 
-## Como rodar o frontend
+The API runs on `http://127.0.0.1:8000`.
 
-Entre na pasta do frontend e suba o Angular:
+## Running the Frontend
+
+Navigate to the frontend folder and start Angular:
 
 ```bash
 cd frontend
@@ -32,30 +35,23 @@ npm install
 npm start
 ```
 
-O frontend espera a API em `http://localhost:8000`.
+The frontend expects the API at `http://localhost:8000`.
 
-## Mapa e rota
+## Map and Routing
 
-O frontend usa:
+The frontend uses:
 
-- `Leaflet` para o mapa
-- `OpenStreetMap` como mapa base
-- `OSRM` para calcular a rota
+- `Leaflet` for the map
+- `OpenStreetMap` as the base map
+- `OSRM` to calculate routes
 
-Nao precisa configurar chave de API para essa versao.
+No API key configuration needed for this version.
+ 
 
-## Endpoints
+## API Endpoints
 
-- `GET /health`
-- `GET /pedidos`
-- `GET /pedidos/{id}`
-- `POST /pedidos`
-- `PATCH /pedidos/{id}/entregar`
-
-## Dados iniciais
-
-Ao iniciar, a API cria um pedido de exemplo com:
-
-- estabelecimento em `Praça da Sé, São Paulo - SP`
-- cliente em `Avenida Paulista, 1578, São Paulo - SP`
-# fast-delivery-sample
+- `GET /health` - Health check
+- `GET /pedidos` - List all orders
+- `GET /pedidos/{id}` - Get order by ID
+- `POST /pedidos` - Create new order
+- `PATCH /pedidos/{id}/entregar` - Mark order as in delivery

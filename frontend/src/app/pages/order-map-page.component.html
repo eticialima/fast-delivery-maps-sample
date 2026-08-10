@@ -1,11 +1,11 @@
-<a mat-button routerLink="/" class="back-link">Voltar para pedidos</a>
+<a mat-button routerLink="/" class="back-link">Back to Orders</a>
 
 @if (isLoading()) {
   <section class="feedback-state">
     <mat-card class="feedback-card" appearance="outlined">
       <mat-card-content>
         <mat-spinner diameter="36" />
-        <span>Carregando pedido...</span>
+        <span>Loading order...</span>
       </mat-card-content>
     </mat-card>
   </section>
@@ -19,7 +19,7 @@
   <section class="layout">
     <mat-card appearance="outlined">
       <mat-card-header>
-        <mat-card-title>Pedido #{{ selectedOrder.id }}</mat-card-title>
+        <mat-card-title>Order #{{ selectedOrder.id }}</mat-card-title>
         <mat-card-subtitle>{{ selectedOrder.descricao }}</mat-card-subtitle>
       </mat-card-header>
 
@@ -34,13 +34,13 @@
         <mat-divider />
 
         <section class="point-card">
-          <span class="point-label">Ponto A</span>
+          <span class="point-label">Point A</span>
           <strong>{{ selectedOrder.estabelecimento.nome }}</strong>
           <span class="point-address">{{ selectedOrder.estabelecimento.endereco }}</span>
         </section>
 
         <section class="point-card">
-          <span class="point-label">Ponto B</span>
+          <span class="point-label">Point B</span>
           <strong>{{ selectedOrder.cliente.nome }}</strong>
           <span class="point-address">{{ selectedOrder.cliente.endereco }}</span>
         </section>
@@ -50,17 +50,17 @@
         @if (isRouting()) {
           <div class="status-row">
             <mat-spinner diameter="24" />
-            <span>Calculando rota...</span>
+            <span>Calculating route...</span>
           </div>
         } @else if (routeSummary(); as route) {
           <div class="route-summary">
             <div class="route-summary__item">
-              <span class="route-summary__label">Distancia</span>
+              <span class="route-summary__label">Distance</span>
               <span class="route-summary__value">{{ formatDistance(route.distanceMeters) }}</span>
             </div>
 
             <div class="route-summary__item">
-              <span class="route-summary__label">Tempo estimado</span>
+              <span class="route-summary__label">Estimated Time</span>
               <span class="route-summary__value">{{ formatDuration(route.durationSeconds) }}</span>
             </div>
           </div>
@@ -75,7 +75,7 @@
     <mat-card appearance="outlined">
       <mat-card-content class="map-wrapper">
         <div #mapHost class="map-host"></div>
-        <p class="map-note">Mapa base OpenStreetMap. Rota calculada com OSRM.</p>
+        <p class="map-note">OpenStreetMap base map. Route calculated with OSRM.</p>
       </mat-card-content>
     </mat-card>
   </section>

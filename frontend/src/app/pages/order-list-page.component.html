@@ -1,6 +1,6 @@
 <header class="page-header">
-  <h1 class="page-title">Pedidos</h1>
-  <p class="page-subtitle">Clique em entregar para abrir a rota do estabelecimento ate o cliente.</p>
+  <h1 class="page-title">Orders</h1>
+  <p class="page-subtitle">Click on 'Deliver' to open the route from the establishment to the customer.</p>
 </header>
 
 @if (isLoading()) {
@@ -8,7 +8,7 @@
     <mat-card class="feedback-card" appearance="outlined">
       <mat-card-content>
         <mat-spinner diameter="36" />
-        <span>Carregando pedidos...</span>
+        <span>Loading orders...</span>
       </mat-card-content>
     </mat-card>
   </section>
@@ -34,13 +34,13 @@
 
           <div class="route-block">
             <div class="route-point">
-              <span class="route-point__label">Ponto A</span>
+              <span class="route-point__label">Point A</span>
               <span class="route-point__title">{{ order.estabelecimento.nome }}</span>
               <span class="route-point__address">{{ order.estabelecimento.endereco }}</span>
             </div>
 
             <div class="route-point">
-              <span class="route-point__label">Ponto B</span>
+              <span class="route-point__label">Point B</span>
               <span class="route-point__title">{{ order.cliente.nome }}</span>
               <span class="route-point__address">{{ order.cliente.endereco }}</span>
             </div>
@@ -54,10 +54,10 @@
               (click)="startDelivery(order.id)"
               [disabled]="deliveringOrderId() === order.id"
             >
-              {{ deliveringOrderId() === order.id ? 'Abrindo rota...' : 'Entregar' }}
+              {{ deliveringOrderId() === order.id ? 'Opening route...' : 'Deliver' }}
             </button>
 
-            <a mat-button [routerLink]="['/pedidos', order.id]">Ver detalhes</a>
+            <a mat-button [routerLink]="['/pedidos', order.id]">View Details</a>
           </div>
         </mat-card-content>
       </mat-card>
